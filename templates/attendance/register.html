@@ -1,0 +1,60 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<div class="container-fluid min-vh-100 py-5" style="background: #f8fafc;">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow border-0 p-4" style="border-radius: 16px;">
+                <h3 class="text-center fw-bold text-dark mt-3 mb-1">Employee Onboarding</h3>
+                <p class="text-center text-muted small mb-4">Complete your profile for biometric tracking</p>
+                
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="row g-3">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold">EMPLOYEE ID</label>
+                            {{ form.employee_id }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label small fw-bold">FULL NAME</label>
+                            {{ form.name }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">LOGIN USERNAME</label>
+                        <input type="text" name="username" class="form-control bg-light" required>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">PASSWORD</label>
+                            <input type="password" name="password" class="form-control bg-light" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">CONFIRM</label>
+                            <input type="password" name="confirm_password" class="form-control bg-light" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label small fw-bold">FACIAL REFERENCE PHOTO</label>
+                        <div class="border rounded p-3 bg-light text-center">
+                            {{ form.photo }}
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark btn-lg w-100 fw-bold shadow-sm">Complete Registration</button>
+                    
+                    <div class="text-center mt-4">
+                        <a href="{% url 'login' %}" class="text-muted text-decoration-none small">Already have an account? <span class="text-primary fw-bold">Login</span></a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    input, select { padding: 12px !important; border: 1px solid #e2e8f0 !important; border-radius: 8px !important; width: 100%; }
+    input:focus { border-color: #3b82f6 !important; box-shadow: 0 0 0 3px rgba(59,130,246,0.1) !important; }
+</style>
